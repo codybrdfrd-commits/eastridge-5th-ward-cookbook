@@ -7,20 +7,20 @@
 <meta name="description" content="Recipes shared by members of the Eastridge 5th Ward.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Open+Sans:wght@400;600;700&family=Teko:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, warm: a ward's shared recipe box
    IDEA the index-card recipe box: ruled cards, pink margin line, names in pen, divider tabs by category
    PICTURE the title card pinned on red gingham, then the cards themselves as the main view
    COLOUR white ground, tomato-red gingham, index-card blue rules, pen-blue handwriting, butter accent
-   TYPE Fraunces for titles, Caveat for "from the kitchen of", Source Sans 3 for reading
+   TYPE Teko caps for titles and Open Sans for reading (matching the ward flyers), Caveat for "from the kitchen of"
    LAYOUT gingham band with title card + search; divider tabs; card grid. Phone: one column, tabs scroll */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#231c17,#f2ebe3);--muted:light-dark(#6a5d53,#b8ab9f);--red:light-dark(#c4321c,#e65f46);--redsoft:light-dark(#f7d9d2,#4a221b);--card:light-dark(#fffefb,#211b17);--rule:light-dark(#d6e5f3,#2a3542);--margin:light-dark(#ec9aaa,#8d4b5a);--pen:light-dark(#2347a3,#9db6ff);--butter:light-dark(#f4c64f,#d9a92c);--line:light-dark(#e6ddd5,#3a312b);--field:light-dark(#ffffff,#1b1613)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110e);--ink:light-dark(#231c17,#f2ebe3);--muted:light-dark(#6a5d53,#b8ab9f);--red:light-dark(#cf4040,#ec6a60);--redsoft:light-dark(#f7d9d2,#4a221b);--card:light-dark(#fffefb,#211b17);--rule:light-dark(#d6e5f3,#2a3542);--margin:light-dark(#ec9aaa,#8d4b5a);--pen:light-dark(#2347a3,#9db6ff);--butter:light-dark(#f4c64f,#d9a92c);--line:light-dark(#e6ddd5,#3a312b);--field:light-dark(#ffffff,#1b1613)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Teko,"Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.01em;line-height:.95;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
 .gingham{background-color:#fff;background-image:repeating-linear-gradient(0deg,rgba(196,50,28,.55) 0 18px,transparent 18px 36px),repeating-linear-gradient(90deg,rgba(196,50,28,.55) 0 18px,transparent 18px 36px)}
@@ -28,8 +28,8 @@ button,input,select,textarea{font:inherit;color:inherit}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gingham{background-color:#3a1610}}
 .top{padding:clamp(22px,4vw,48px) 0}
 .titlecard{position:relative;background:var(--card);border-radius:6px;box-shadow:0 10px 0 -4px rgba(0,0,0,.12);padding:22px 24px 22px 64px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 32px;align-items:end;background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px 48px,transparent 48px),repeating-linear-gradient(180deg,transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 14px}
-.ward{font-family:Caveat,cursive;font-size:28px;color:var(--pen);line-height:1}
-.titlecard h1{font-size:clamp(38px,6vw,58px);font-weight:800;color:var(--red);margin-top:4px}
+.ward{font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;line-height:1.2}
+.titlecard h1{font-size:clamp(52px,8vw,84px);font-weight:600;color:var(--red);margin-top:4px}
 .tally{color:var(--muted);margin-top:6px}
 .searchbox{display:grid;gap:10px}
 .searchbox input{width:100%;height:50px;border:2px solid var(--ink);border-radius:999px;padding:0 20px;background:var(--field);font-size:17px}
@@ -53,26 +53,31 @@ button,input,select,textarea{font:inherit;color:inherit}
 .rc{color:inherit;text-decoration:none}
 .rc:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 8px 18px rgba(0,0,0,.08)}
 .rc img{width:calc(100% + 52px);margin:-16px -18px 12px -34px;height:150px;object-fit:cover;border-radius:6px 6px 0 0;max-width:none}
-.rc h3{font-size:23px;font-weight:600}
+.rc h3{font-size:30px;font-weight:600}
 .pen{font-family:Caveat,cursive;color:var(--pen);font-size:23px;line-height:1.1}
 .rc .pen{margin-top:6px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:15px;margin-top:auto;padding-top:12px}
 .meta b{color:var(--red);font-weight:600}
 .empty{padding:48px 0 64px;max-width:620px}
-.empty h2{font-size:32px}
+.empty h2{font-size:40px}
+.nowbar{background:var(--red);color:#fff}
+.nowbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-top:12px;padding-bottom:12px}
+.nowbar b{font-family:Teko,"Arial Narrow",sans-serif;font-weight:600;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.nowbar a{color:#fff;font-weight:700;overflow-wrap:anywhere}
+.tab small{display:block;font-size:12px;font-weight:600;opacity:.75;line-height:1.1;text-transform:uppercase;letter-spacing:.08em}
 .note{color:var(--muted)}
 /* detail */
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--red);font-weight:600;text-decoration:none;margin:18px 0 6px;background:none;border:0;cursor:pointer;padding:0}
 .big{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,4vw,40px) clamp(18px,4vw,44px) clamp(20px,4vw,40px) clamp(40px,6vw,76px);background-image:linear-gradient(90deg,transparent clamp(26px,4vw,52px),var(--margin) clamp(26px,4vw,52px) calc(clamp(26px,4vw,52px) + 2px),transparent calc(clamp(26px,4vw,52px) + 2px));margin-bottom:28px}
-.big h2{font-size:clamp(34px,5vw,52px);font-weight:800;color:var(--red)}
+.big h2{font-size:clamp(44px,7vw,72px);font-weight:600;color:var(--red)}
 .big .pen{font-size:30px;margin-top:8px}
-.big .pen small{font-family:"Source Sans 3",sans-serif;font-size:15px;color:var(--muted);margin-right:6px}
+.big .pen small{font-family:"Open Sans",sans-serif;font-size:15px;color:var(--muted);margin-right:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
 .chip{background:var(--redsoft);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:600;white-space:nowrap}
 .intro{font-style:italic;margin:14px 0 0;max-width:70ch}
 .hero{width:100%;max-height:380px;object-fit:cover;border-radius:6px;margin:18px 0 4px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px 44px;margin-top:26px}
-.cols h3{font-size:24px;border-bottom:2px solid var(--red);padding-bottom:6px;margin-bottom:10px}
+.cols h3{font-size:32px;border-bottom:2px solid var(--red);padding-bottom:6px;margin-bottom:10px}
 .ing{list-style:none;padding:0;margin:0}
 .ing li{padding:7px 0;border-bottom:1px solid var(--rule)}
 .ing li.h,.steps li.h{list-style:none;border:0;font-weight:700;color:var(--red);padding-top:14px}
@@ -139,8 +144,8 @@ footer{border-top:3px solid var(--red);padding:22px 0 40px;color:var(--muted);fo
   <div class="wrap">
     <div class="titlecard">
       <div>
-        <div class="ward">Eastridge 5th Ward</div>
-        <h1>Ward Cookbook</h1>
+        <div class="ward">Eastridge 5<sup>th</sup> Ward</div>
+        <h1>Cookbook Project</h1>
         <div class="tally" id="tally">Opening the recipe box…</div>
       </div>
       <div class="searchbox">
@@ -150,6 +155,7 @@ footer{border-top:3px solid var(--red);padding:22px 0 40px;color:var(--muted);fo
     </div>
   </div>
 </header>
+<section class="nowbar" id="nowbar" hidden><div class="wrap"><span>Now collecting</span><b id="nowName"></b><span>Email your recipes to <a href="mailto:denisehunsaker@gmail.com">denisehunsaker@gmail.com</a> <span id="nowDue"></span></span></div></section>
 
 <main class="wrap">
   <section id="listView">
@@ -181,7 +187,15 @@ footer{border-top:3px solid var(--red);padding:22px 0 40px;color:var(--muted);fo
 
 <script>
 {
-const CATS=["Soups","Main Dishes","Sides & Salads","Breads","Breakfast","Desserts","Snacks & Drinks","Other"];
+const CHAPTERS=[["Soups & Stews","2026-11"],["Desserts","2026-12"],["Breakfast","2027-01"],["Surf & Turf","2027-02"],["Salads & Dressings","2027-03"],["Appetizers & Snacks","2027-04"],["Pasta","2027-05"],["Side Dishes","2027-06"],["Beverages","2027-07"],["Poultry & Pork","2027-08"],["Breads & Rolls","2027-09"],["Specialty","2027-10"]];
+const CATS=[...CHAPTERS.map(c=>c[0]),"Other"];
+const LEGACY={"Soups":"Soups & Stews","Main Dishes":"Other","Sides & Salads":"Side Dishes","Breads":"Breads & Rolls","Snacks & Drinks":"Appetizers & Snacks"};
+const fixCat=c=>CATS.includes(c)?c:(LEGACY[c]||"Other");
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const chMonth=c=>{const ch=CHAPTERS.find(x=>x[0]===c);if(!ch)return null;const[y,m]=ch[1].split("-").map(Number);return{y,m,name:MONTHS[m-1],short:MONTHS[m-1].slice(0,3)}};
+const nowYM=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")})();
+const nowCh=CHAPTERS.find(c=>c[1]===nowYM);
+const chState=c=>{const ch=CHAPTERS.find(x=>x[0]===c);if(!ch)return"";return ch[1]<nowYM?"done":ch[1]===nowYM?"now":"later"};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const isHead=l=>/:\s*$/.test(l)&&l.length<60;
@@ -194,15 +208,17 @@ function renderList(){
   const sel=$("#cook"),cur=sel.value;
   sel.innerHTML='<option value="">Everyone</option>'+cooks.map(c=>`<option${c===cur?" selected":""}>${esc(c)}</option>`).join("");
   const count=c=>recipes.filter(r=>c==="All"||r.category===c).length;
-  const shown=["All",...CATS.filter(c=>count(c))];
+  const shown=["All",...CHAPTERS.map(c=>c[0]),...(count("Other")?["Other"]:[])];
   if(!shown.includes(cat))cat="All";
-  $("#tabs").innerHTML=shown.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${esc(c)}">${esc(c)}<span>${count(c)}</span></button>`).join("");
+  $("#tabs").innerHTML=shown.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${esc(c)}">${c==="All"?"":`<small>${esc(chMonth(c)?.short||"More")}${chState(c)==="now"?" · now":""}</small>`}${esc(c)}<span>${count(c)||""}</span></button>`).join("");
   const hay=r=>(r.title+" "+r.contributor+" "+r.category+" "+r.ingredients.join(" ")+" "+r.notes).toLowerCase();
   const list=recipes.filter(r=>(cat==="All"||r.category===cat)&&(!cook||r.contributor===cook)&&(!q||hay(r).includes(q))).sort((a,b)=>a.title.localeCompare(b.title));
   $("#showing").textContent=loaded?`Showing ${list.length}`:"";
   $("#grid").innerHTML=list.map(r=>`<a class="rc" href="#r-${esc(r.id)}"><h3>${esc(r.title)}</h3>${r.contributor?`<div class="pen">${esc(r.contributor)}</div>`:""}<div class="meta"><b>${esc(r.category)}</b>${r.serves?`<span>Serves ${esc(r.serves)}</span>`:""}${r.time?`<span>${esc(r.time)}</span>`:""}</div></a>`).join("");
   const e=$("#empty");
-  if(loaded&&!list.length){e.hidden=false;e.innerHTML=`<h2>Nothing matches</h2><p class="note">Try a different word, or pick "All" and "Everyone".</p>`}else e.hidden=true;
+  if(!loaded){e.hidden=true}
+  else if(!list.length&&!q&&!cook&&chMonth(cat)){const mo=chMonth(cat),st=chState(cat);e.hidden=false;e.innerHTML=st==="now"?`<h2>${esc(cat)}: collecting now</h2><p>This is ${mo.name}'s chapter. Email your favorite ${esc(cat.toLowerCase())} recipes to <a href="mailto:denisehunsaker@gmail.com">denisehunsaker@gmail.com</a> (that's Denise Hunsaker) by the end of ${mo.name}. They'll show up here once they're added.</p>`:st==="later"?`<h2>${esc(cat)}: coming in ${mo.name}</h2><p class="note">This chapter opens in ${mo.name} ${mo.y}. Start thinking about your favorites!</p>`:`<h2>${esc(cat)}</h2><p class="note">No recipes in this chapter yet.</p>`}
+  else if(!list.length){e.hidden=false;e.innerHTML=`<h2>Nothing matches</h2><p class="note">Try a different word, or pick "All" and "Everyone".</p>`}else e.hidden=true;
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cat=b.dataset.cat;renderList()}});
 $("#q").addEventListener("input",()=>{if(location.hash)location.hash="";renderList()});
@@ -249,8 +265,9 @@ function route(){
   if(h.startsWith("r-")){renderDetail(h.slice(2));window.scrollTo(0,0)}else document.title="Eastridge 5th Ward Cookbook";
 }
 window.addEventListener("hashchange",route);
+if(nowCh){$("#nowbar").hidden=false;$("#nowName").textContent=chMonth(nowCh[0]).name+" · "+nowCh[0];$("#nowDue").textContent="by the end of "+chMonth(nowCh[0]).name+"."}
 renderList();route();
-fetch("recipes.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{recipes=d.map(x=>({...x,ingredients:x.ingredients||[],steps:x.steps||[],notes:x.notes||""}));loaded=true;renderList();route()}).catch(()=>{$("#tally").textContent="The recipes couldn't load. Try refreshing the page."});
+fetch("recipes.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{recipes=d.map(x=>({...x,category:fixCat(x.category),ingredients:x.ingredients||[],steps:x.steps||[],notes:x.notes||""}));loaded=true;renderList();route()}).catch(()=>{$("#tally").textContent="The recipes couldn't load. Try refreshing the page."});
 }
 </script>
 </body>
