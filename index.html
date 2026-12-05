@@ -60,6 +60,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 .meta b{color:var(--red);font-weight:600}
 .empty{padding:48px 0 64px;max-width:620px}
 .empty h2{font-size:40px}
+.gf{display:inline-block;background:light-dark(#e2f0dc,#1f3a1c);color:light-dark(#22562a,#b9e3ad);border-radius:999px;padding:1px 9px;font-weight:700;font-size:13px;white-space:nowrap}
+.chip.gfc{background:light-dark(#e2f0dc,#1f3a1c);color:light-dark(#22562a,#b9e3ad)}
+.gfnote{margin-top:14px;padding:10px 14px;border-left:4px solid #4f9a44;background:light-dark(#f1f8ee,#18261a);border-radius:0 8px 8px 0;max-width:70ch}
 .nowbar{background:var(--red);color:#fff}
 .nowbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-top:12px;padding-bottom:12px}
 .nowbar b{font-family:Teko,"Arial Narrow",sans-serif;font-weight:600;font-size:30px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
@@ -164,6 +167,9 @@ footer{border-top:3px solid var(--red);padding:22px 0 40px;color:var(--muted);fo
       <label style="display:flex;align-items:center;gap:8px;font-weight:400">From the kitchen of
         <select id="cook"><option value="">Everyone</option></select>
       </label>
+      <label style="display:flex;align-items:center;gap:8px;font-weight:400">Gluten-free
+        <select id="diet"><option value="">Show all</option><option value="gf">Gluten-free as written</option><option value="swap">Including easy swaps</option></select>
+      </label>
       <span id="showing"></span>
     </div>
     <div class="grid" id="grid"></div>
@@ -212,24 +218,28 @@ function renderList(){
   if(!shown.includes(cat))cat="All";
   $("#tabs").innerHTML=shown.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-cat="${esc(c)}">${c==="All"?"":`<small>${esc(chMonth(c)?.short||"More")}${chState(c)==="now"?" · now":""}</small>`}${esc(c)}<span>${count(c)||""}</span></button>`).join("");
   const hay=r=>(r.title+" "+r.contributor+" "+r.category+" "+r.ingredients.join(" ")+" "+r.notes).toLowerCase();
-  const list=recipes.filter(r=>(cat==="All"||r.category===cat)&&(!cook||r.contributor===cook)&&(!q||hay(r).includes(q))).sort((a,b)=>a.title.localeCompare(b.title));
+  const list=recipes.filter(r=>(cat==="All"||r.category===cat)&&(!cook||r.contributor===cook)&&dietOk(r)&&(!q||hay(r).includes(q))).sort((a,b)=>a.title.localeCompare(b.title));
   $("#showing").textContent=loaded?`Showing ${list.length}`:"";
-  $("#grid").innerHTML=list.map(r=>`<a class="rc" href="#r-${esc(r.id)}"><h3>${esc(r.title)}</h3>${r.contributor?`<div class="pen">${esc(r.contributor)}</div>`:""}<div class="meta"><b>${esc(r.category)}</b>${r.serves?`<span>Serves ${esc(r.serves)}</span>`:""}${r.time?`<span>${esc(r.time)}</span>`:""}</div></a>`).join("");
+  $("#grid").innerHTML=list.map(r=>`<a class="rc" href="#r-${esc(r.id)}"><h3>${esc(r.title)}</h3>${r.contributor?`<div class="pen">${esc(r.contributor)}</div>`:""}<div class="meta"><b>${esc(r.category)}</b>${GFL[r.diet]?`<span class="gf">${GFL[r.diet]}</span>`:""}${r.serves?`<span>Serves ${esc(r.serves)}</span>`:""}${r.time?`<span>${esc(r.time)}</span>`:""}</div></a>`).join("");
   const e=$("#empty");
   if(!loaded){e.hidden=true}
   else if(!list.length&&!q&&!cook&&chMonth(cat)){const mo=chMonth(cat),st=chState(cat);e.hidden=false;e.innerHTML=st==="now"?`<h2>${esc(cat)}: collecting now</h2><p>This is ${mo.name}'s chapter. Email your favorite ${esc(cat.toLowerCase())} recipes to <a href="mailto:denisehunsaker@gmail.com">denisehunsaker@gmail.com</a> (that's Denise Hunsaker) by the end of ${mo.name}. They'll show up here once they're added.</p>`:st==="later"?`<h2>${esc(cat)}: coming in ${mo.name}</h2><p class="note">This chapter opens in ${mo.name} ${mo.y}. Start thinking about your favorites!</p>`:`<h2>${esc(cat)}</h2><p class="note">No recipes in this chapter yet.</p>`}
-  else if(!list.length){e.hidden=false;e.innerHTML=`<h2>Nothing matches</h2><p class="note">Try a different word, or pick "All" and "Everyone".</p>`}else e.hidden=true;
+  else if(!list.length){e.hidden=false;e.innerHTML=`<h2>Nothing matches</h2><p class="note">Try a different word, or set the filters back to "All", "Everyone" and "Show all".</p>`}else e.hidden=true;
 }
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b){cat=b.dataset.cat;renderList()}});
 $("#q").addEventListener("input",()=>{if(location.hash)location.hash="";renderList()});
 $("#cook").addEventListener("change",renderList);
+$("#diet").addEventListener("change",renderList);
+const GFL={gf:"Gluten-free",gfswap:"GF with a swap"};
+const dietOk=r=>{const v=$("#diet").value;return !v||(v==="gf"?r.diet==="gf":!!GFL[r.diet])};
 
 function listHTML(arr,ordered){return arr.map(l=>isHead(l)?`<li class="h">${esc(l.replace(/:\s*$/,""))}</li>`:`<li>${esc(ordered?l.replace(/^\d+[.)]\s+/,""):l.replace(/^[-•*●]\s*/,""))}</li>`).join("")}
 function card(r){return `<article class="big">
     <h2>${esc(r.title)}</h2>
     ${r.contributor?`<div class="pen"><small>From the kitchen of</small>${esc(r.contributor)}</div>`:""}
-    <div class="chips"><span class="chip">${esc(r.category)}</span>${r.serves?`<span class="chip">Serves ${esc(r.serves)}</span>`:""}${r.time?`<span class="chip">${esc(r.time)}</span>`:""}</div>
+    <div class="chips"><span class="chip">${esc(r.category)}</span>${GFL[r.diet]?`<span class="chip gfc">${GFL[r.diet]}</span>`:""}${r.serves?`<span class="chip">Serves ${esc(r.serves)}</span>`:""}${r.time?`<span class="chip">${esc(r.time)}</span>`:""}</div>
     ${r.intro?`<p class="intro">${esc(r.intro)}</p>`:""}
+    ${GFL[r.diet]&&r.dietNote?`<div class="gfnote"><b>${r.diet==="gf"?"Gluten-free:":"To make it gluten-free:"}</b> ${esc(r.dietNote)} <span class="note">Brands vary, so check labels when cooking for someone with celiac disease.</span></div>`:""}
     <div class="cols">
       <div><h3>Ingredients</h3><ul class="ing">${listHTML(r.ingredients)}</ul></div>
       <div><h3>Instructions</h3><ol class="steps">${listHTML(r.steps,true)}</ol></div>
